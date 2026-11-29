@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Image Changer</title>
+    <style>
+    body{
+     background-color: black;
+     color: white;   
+     text-align: center;
+    }        
+    .image_container{
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+    }
+    .image_container img{
+        height: 300px;
+        border: solid 2px beige;
+         border-radius: 5px;
+    }
+    .image_container h2{
+        background-color: yellow;
+        color: black;
+        padding: 15px;
+        border-radius: 8px;
+        border: solid 4px rgb(224, 155, 155);
+
+    }
+    </style>
+</head>
+<body>
+    <div class="image_container">
+        <img src="https://media.istockphoto.com/id/898467608/photo/the-india-gate-in-delhi.jpg?s=612x612&w=0&k=20&c=gXUaUcAJf7TD8VZ1UvBfNGU0SNNzqg-xuIx_eXgL1OM=" alt="">
+        <h2>Delhi</h2>
+    </div>
+
+    <script>
+        let img = document.querySelector('img')
+        let h2 = document.querySelector('h2');
+
+        let prevSrc = img.getAttribute('src');
+        let prevText = h2.innerText;
+        
+        img.addEventListener('mouseover' ,() =>{
+            img.src = "https://media.istockphoto.com/id/1390163309/photo/beautiful-gateway-of-india-near-taj-palace-hotel-on-the-mumbai-harbour-with-many-jetties-on.jpg?s=612x612&w=is&k=20&c=H7iGFiKK7B9oYgS_YoyfHPYd5Idlqhs7FfApYAcdooA="
+
+            h2.innerText = "Mumbai";
+        })
+
+        img.addEventListener('mouseleave' , ()=>{
+            img.src = prevSrc;
+            h2.innerText = prevText
+        })
+    </script>
+</body>
+</html>
